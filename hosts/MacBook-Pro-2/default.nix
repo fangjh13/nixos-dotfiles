@@ -25,6 +25,8 @@
     "chatgpt"
     "iina"
     "hiddenbar"
+    "workbuddy-cn"
+    "deepseek-harness"
     # Reminds you to take regular breaks
     {
       name = "hovancik/stretchly/stretchly";
