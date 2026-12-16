@@ -222,9 +222,10 @@ values into terminal history or build logs.
 
 ### Shared secret modules
 
-Host-shared configurations are located in the `modules/public/secrets/<scope>/` directory.
-The `default.nix` file within defines multiple sops-nix secrets;
-hosts must explicitly opt in to enable this configuration:
+Shared encrypted files live in `modules/public/secrets/<scope>/`. Some scopes
+provide a `default.nix` that declares their secrets; import it for Hosts that
+need those secrets. Service modules can instead declare their own secrets when
+enabled, as `addon.mihomo` does. To use a scope with a declaration module:
 
 ```nix
 {
@@ -348,21 +349,15 @@ mv hosts/<hostname>/secrets/rclone.ini.new \
 ### Mihomo transparent proxy
 
 The Darwin Mihomo module runs a root LaunchDaemon for TUN and transparent
-proxy route management. It is disabled by default. Import the shared proxy
-secret module and enable the service in `hosts/<hostname>/default.nix`:
+proxy route management. It is disabled by default. Enable it in
+`hosts/<hostname>/default.nix`:
 
 ```nix
-imports = [
-  ../../modules/public/secrets/proxy-clients
-];
-
-services.mihomo = {
-  enable = true;
-  configFile = config.sops.secrets."mihomo-config".path;
-};
+addon.mihomo.enable = true;
 ```
 
-Keep the configuration outside this repository. Create or replace
+The module declares `mihomo-config` and uses its decrypted path by default.
+Keep the plaintext configuration outside this repository. Create or replace
 the encrypted file:
 
 ```shell
