@@ -15,14 +15,16 @@ AGENTS.md
 # Lua LSP (machine-specific)
 .luarc.json
 .hypr-stubs
+
+# Python
+__pycache__/
+*.pyc
+
+# AI Related
 docs/superpowers
 docs/agents
 docs/adr
 .agents/
 .scratch/
 CONTEXT.md
-
-# Python
-__pycache__/
-*.pyc
-
+.opencode/

@@ -135,7 +135,6 @@
           (lib.optionalAttrs (!isLinux) {nixpkgs.hostPlatform = host.system;})
           sopsModule
           ../modules/public/sops.nix
-          ../modules/public/secrets/llm
           ../modules/public/services/frpc.nix
           ../modules/public/services/sing-box.nix
           ../modules/public/services/mihomo.nix

@@ -3,7 +3,8 @@
   packageSets,
   ...
 }:
-with pkgs; let
+with pkgs;
+let
   publicPkgs = import ../../public/homemanager/packages.nix {inherit pkgs;};
 in {
   home.packages =
@@ -39,7 +40,7 @@ in {
       pciutils # lspci
       usbutils # lsusb
       # A (h)top like task monitor for AMD, Adreno, Intel and NVIDIA GPUs
-      nvtopPackages.full
+      nvtop
 
       # https://devenv.sh Developer Environments using Nix
       packageSets.unstable.devenv

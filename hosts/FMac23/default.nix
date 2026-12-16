@@ -3,6 +3,8 @@
   hostContext,
   ...
 }: {
+  imports = [../../modules/public/secrets/llm];
+
   home-manager.users.${hostContext.username}.imports = [./home.nix];
 
   time.timeZone = "Asia/Shanghai";

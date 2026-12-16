@@ -241,6 +241,11 @@ enabled, as `addon.mihomo` does. To use a scope with a declaration module:
 }
 ```
 
+For LLM credentials, add `../../modules/public/secrets/llm` to `imports` in
+`hosts/<hostname>/default.nix`. Hosts without this import still install the
+`llm` CLI, but declare no LLM SOPS secrets and create no Home Manager links
+for `keys.json` or `extra-openai-models.yaml`.
+
 One generic `.sops.yaml` rule covers these module-local files:
 
 ```yaml

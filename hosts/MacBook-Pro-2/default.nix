@@ -3,7 +3,10 @@
   inputs,
   ...
 }: {
-  imports = [./secrets];
+  imports = [
+    ./secrets
+    ../../modules/public/secrets/llm
+  ];
 
   home-manager.users.${hostContext.username}.imports = [./home.nix];
 

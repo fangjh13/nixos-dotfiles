@@ -1,5 +1,8 @@
 {hostContext, ...}: {
-  imports = [./hardware-configuration.nix];
+  imports = [
+    ./hardware-configuration.nix
+    ../../modules/public/secrets/llm
+  ];
 
   home-manager.users.${hostContext.username}.imports = [./home.nix];
 
