@@ -60,13 +60,10 @@
     pkgs.nixd
   ];
 
-  xdg.desktopEntries.neovim = pkgs.lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
+  xdg.desktopEntries.neovim = pkgs.lib.mkIf (pkgs.stdenv.hostPlatform.isLinux && desktopTerminal != null) {
     name = "NeoVim";
     comment = "Edit file in NeoVim";
-    exec =
-      if desktopTerminal == null
-      then "kitty nvim %F"
-      else desktopTerminal.execute "nvim %F";
+    exec = desktopTerminal.execute "nvim %F";
     icon = "nvim";
     type = "Application";
     categories = ["Utility" "TextEditor"];

@@ -134,7 +134,7 @@ in {
     (lib.optionalAttrs isDarwin {
       environment.systemPackages = [cfg.package];
 
-      system.activationScripts.extraActivation.text = lib.mkAfter ''
+      system.activationScripts.postActivation.text = lib.mkOrder 1600 ''
         mihomo_config=${lib.escapeShellArg effectiveConfigFile}
         mihomo_state_dir=${lib.escapeShellArg stateDir}
         mihomo_log_file=${lib.escapeShellArg logFile}

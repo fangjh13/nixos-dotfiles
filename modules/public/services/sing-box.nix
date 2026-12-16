@@ -111,7 +111,7 @@ in {
     (lib.optionalAttrs isDarwin {
       environment.systemPackages = [cfg.package];
 
-      system.activationScripts.extraActivation.text = lib.mkAfter ''
+      system.activationScripts.postActivation.text = lib.mkOrder 1600 ''
         sing_box_config=${lib.escapeShellArg effectiveConfigFile}
         sing_box_state_dir=${lib.escapeShellArg stateDir}
         sing_box_log_file=${lib.escapeShellArg logFile}

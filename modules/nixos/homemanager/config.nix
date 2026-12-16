@@ -14,7 +14,6 @@
       ../../public/homemanager/tmux
       ../../public/homemanager/yazi
       ../../public/homemanager/programming
-      ./common.nix
       ./packages.nix
       ./scripts
     ]
@@ -26,6 +25,7 @@
     enable = desktopProfile.enable && desktopTerminal != null;
     autoEnable = desktopProfile.enable && desktopTerminal != null;
   };
+  services.ssh-agent.enable = true;
 
   # Home Manager needs a bit of information about you and the
   # paths it should manage.

@@ -58,14 +58,8 @@
     git
     sysstat
     lm_sensors # for `sensors` command
-    scrot # screen capture tool, used by i3 blur lock to take a screenshot
     alsa-utils # Sound Architecture utils
   ];
-
-  services.power-profiles-daemon = {enable = true;};
-  security.polkit.enable = true;
-
-  services.udev.packages = with pkgs; [gnome-settings-daemon];
 
   # Select internationalisation properties.
   i18n.defaultLocale = "en_US.UTF-8";

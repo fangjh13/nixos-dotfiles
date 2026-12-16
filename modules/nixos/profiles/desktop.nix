@@ -2,6 +2,7 @@
   config,
   hostContext,
   lib,
+  pkgs,
   ...
 }: let
   cfg = config.profiles.desktop;
@@ -81,5 +82,9 @@ in {
       }
     ];
     multimedia.pipewire.enable = lib.mkDefault true;
+    services.power-profiles-daemon.enable = true;
+    security.polkit.enable = true;
+    services.udev.packages = [pkgs.gnome-settings-daemon];
+    environment.systemPackages = [pkgs.scrot];
   };
 }

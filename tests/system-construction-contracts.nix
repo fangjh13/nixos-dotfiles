@@ -2,6 +2,7 @@
   inherit (inputs.nixpkgs) lib;
   constructInventory = import ../lib/system-construction.nix {inherit inputs;};
   valid = constructInventory ./fixtures/system-construction/valid;
+  real = constructInventory ../hosts;
   templateDeclaration = constructInventory ./fixtures/system-construction/template-declaration;
   platformMismatch = constructInventory ./fixtures/system-construction/platform-mismatch;
   desktopMissingTerminal = constructInventory ./fixtures/system-construction/desktop-missing-terminal;
@@ -25,6 +26,18 @@
   baselineOverrideConfig = valid.nixosConfigurations.second-linux-host.config;
   desktopConfig = valid.nixosConfigurations.desktop-linux-host.config;
   desktopHome = desktopConfig.home-manager.users.tester;
+  macActivation = real.darwinConfigurations.FMac23.config.system.activationScripts.script.text;
+  macBookActivation = real.darwinConfigurations.MacBook-Pro-2.config.system.activationScripts.script.text;
+  singBoxActivation = (real.darwinConfigurations.FMac23.extendModules {
+    modules = [{addon.sing-box.enable = true;}];
+  }).config.system.activationScripts.script.text;
+  secretInstalledBefore = script: preflight: let
+    secretParts = lib.splitString "/bin/sops-install-secrets " script;
+    preflightParts = lib.splitString preflight script;
+  in
+    builtins.length secretParts > 1
+    && builtins.length preflightParts > 1
+    && builtins.stringLength (builtins.head secretParts) < builtins.stringLength (builtins.head preflightParts);
   desktopHyprlandLua = desktopHome.wayland.windowManager.hyprland.extraLuaFiles.config.content;
   desktopWaybar = builtins.head desktopHome.programs.waybar.settings;
   terminalExpectations = {
@@ -80,6 +93,13 @@ in
   assert baselineConfig.networking.hostName == "native-linux-host";
   assert !baselineConfig.catppuccin.enable;
   assert !baselineHome.catppuccin.enable;
+  assert !baselineHome.programs.zathura.enable;
+  assert !baselineHome.services.udiskie.enable;
+  assert baselineHome.services.ssh-agent.enable;
+  assert !(baselineHome.xdg.desktopEntries ? neovim);
+  assert !baselineConfig.services.power-profiles-daemon.enable;
+  assert !(lib.any (package: lib.getName package == "gnome-settings-daemon") baselineConfig.services.udev.packages);
+  assert !(lib.any (package: lib.getName package == "scrot") baselineConfig.environment.systemPackages);
   assert baselineConfig.boot.loader.systemd-boot.enable;
   assert baselineConfig.boot.loader.efi.canTouchEfiVariables;
   assert baselineConfig.boot.plymouth.enable;
@@ -96,7 +116,13 @@ in
   assert desktopConfig.multimedia.pipewire.enable;
   assert desktopConfig.hardware.bluetooth.enable;
   assert desktopConfig.services.greetd.enable;
+  assert desktopConfig.services.power-profiles-daemon.enable;
+  assert desktopConfig.security.polkit.enable;
+  assert lib.any (package: lib.getName package == "gnome-settings-daemon") desktopConfig.services.udev.packages;
+  assert lib.any (package: lib.getName package == "scrot") desktopConfig.environment.systemPackages;
   assert desktopHome.programs.waybar.enable;
+  assert desktopHome.programs.zathura.enable;
+  assert desktopHome.services.udiskie.enable;
   assert desktopHome.programs.wezterm.enable;
   assert desktopHome.programs.kitty.enable;
   assert desktopHome.programs.ghostty.enable;
@@ -110,4 +136,8 @@ in
   assert desktopWaybar."custom/cputemp".on-click == "wezterm start --class FloatWindow -- btop";
   assert desktopHome.xdg.desktopEntries.neovim.exec == "wezterm start -- nvim %F";
   assert builtins.all (value: value) terminalSelectionsWork;
+  assert secretInstalledBefore macActivation "mihomo_config=";
+  assert secretInstalledBefore macBookActivation "mihomo_config=";
+  assert secretInstalledBefore macBookActivation "frpc_config=";
+  assert secretInstalledBefore singBoxActivation "sing_box_config=";
     builtins.deepSeq buildPaths true

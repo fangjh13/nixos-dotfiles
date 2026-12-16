@@ -1,4 +1,8 @@
-{desktopTerminal, ...}: {
+{
+  desktopTerminal,
+  pkgs,
+  ...
+}: {
   imports = [
     ./local-fonts
     ./fcitx5
@@ -16,4 +20,15 @@
     enable = true;
     size = 18;
   };
+
+  programs.zathura = {
+    enable = true;
+    package = pkgs.zathura.override {
+      useMupdf = true;
+    };
+    options.selection-clipboard = "clipboard";
+  };
+
+  # Enable udiskie for automounting drives
+  services.udiskie.enable = true;
 }
