@@ -3,7 +3,10 @@
   hostContext,
   ...
 }: {
-  imports = [../../modules/public/secrets/llm];
+  imports = [
+    ./secrets
+    ../../modules/public/secrets/llm
+  ];
 
   home-manager.users.${hostContext.username}.imports = [./home.nix];
 
@@ -28,6 +31,14 @@
   addon.mihomo = {
     enable = true;
     configFile = config.sops.secrets."mihomo-config".path;
+  };
+
+  addon.wireguard = {
+    enable = true;
+    interfaces.wg0 = {
+      configFile = config.sops.secrets."wg0.conf".path;
+      refreshEndpoints = true;
+    };
   };
 
   system.stateVersion = 6;

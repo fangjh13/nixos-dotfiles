@@ -1,4 +1,5 @@
 {
+  config,
   hostContext,
   inputs,
   ...
@@ -47,6 +48,10 @@
   addon.input-method.enable = true;
   addon.frpc.enable = true;
   addon.mihomo.enable = true;
+  addon.wireguard = {
+    enable = true;
+    interfaces.wg-pmind-mac.configFile = config.sops.secrets."wg-pmind-mac.conf".path;
+  };
 
   system.stateVersion = 6;
 }

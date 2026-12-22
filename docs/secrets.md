@@ -317,6 +317,47 @@ intentional changes back into an encrypted file.
 
 ## Encrypted files
 
+### WireGuard
+
+Enable `addon.wireguard` in `hosts/<hostname>/default.nix` and point each
+interface at its decrypted configuration.
+
+```nix
+addon.wireguard = {
+  enable = true;
+  interfaces.wg0 = {
+    configFile = config.sops.secrets."wg0.conf".path;
+    refreshEndpoints = true;
+  };
+};
+```
+
+For a new configuration, give the decrypted file a root
+owner and mode `0400`. On macOS the basename must match the interface name,
+such as `wg0.conf`.
+
+`refreshEndpoints` is off by default. Enable it for interfaces using a DDNS
+hostname. Every 30 seconds the `wireguard-refresh-<interface>` systemd timer or
+LaunchDaemon reads the decrypted file and reapplies the `Endpoint` of each peer
+whose latest handshake is more than 135 seconds old. Numeric endpoints are
+skipped. With a macOS full tunnel, packets for the new endpoint may still go
+through the tunnel. If that happens, restart the daemon to recreate the direct
+route to the endpoint.
+
+For refresh failures on macOS, use `sudo tail -F /var/log/wireguard-refresh-wg0.log`.
+On NixOS, use `sudo journalctl -u wireguard-refresh-wg0.service -f`.
+
+NixOS uses `wg-quick-<interface>.service`. Set `restartUnits =
+[ "wg-quick-wg0.service" ];` on the corresponding SOPS secret to restart the
+tunnel when the file changes. On macOS, restart the LaunchDaemon after
+activating an updated secret. Use `sudo wg show` on either platform to check
+the interface and latest handshake.
+
+```shell
+sudo launchctl print system/org.nixos.wg-quick-<interface-name>
+sudo launchctl kickstart -k system/org.nixos.wg-quick-<interface-name>
+```
+
 ### NixOS: mutable rclone configuration
 
 The rclone configuration is a native SOPS-encrypted INI file:

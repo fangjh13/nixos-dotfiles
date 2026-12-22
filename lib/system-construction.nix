@@ -138,6 +138,7 @@
           ../modules/public/services/frpc.nix
           ../modules/public/services/sing-box.nix
           ../modules/public/services/mihomo.nix
+          ../modules/public/services/wireguard.nix
         ]
         ++ lib.optionals isLinux [
           inputs.catppuccin.nixosModules.catppuccin
