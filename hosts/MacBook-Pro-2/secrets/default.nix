@@ -7,8 +7,8 @@
     mode = "0400";
   };
 
-  sops.secrets."wg-pmind-mac.conf" = {
-    sopsFile = ./wg-pmind-mac.conf;
+  sops.secrets."wg0.conf" = {
+    sopsFile = ./wg0.conf;
     format = "ini";
     key = "";
     owner = "root";

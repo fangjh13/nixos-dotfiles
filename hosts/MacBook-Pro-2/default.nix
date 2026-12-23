@@ -50,7 +50,10 @@
   addon.mihomo.enable = true;
   addon.wireguard = {
     enable = true;
-    interfaces.wg-pmind-mac.configFile = config.sops.secrets."wg-pmind-mac.conf".path;
+    interfaces.wg0 = {
+      configFile = config.sops.secrets."wg0.conf".path;
+      refreshEndpoints = true;
+    };
   };
 
   system.stateVersion = 6;
