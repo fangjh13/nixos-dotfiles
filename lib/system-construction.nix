@@ -150,6 +150,7 @@
           ../modules/darwin/hammerspoon
           ../modules/darwin/karabiner-elements
           ../modules/darwin/input-method.nix
+          ../modules/darwin/orbstack.nix
         ]
         ++ [
           host.module

@@ -15,7 +15,6 @@
   homebrew.casks = [
     "utm"
     "pixpin"
-    "orbstack"
     "synology-drive"
     # "markedit"  1.37.0 need macOS 26 (Tahoe)
     "obsidian"
@@ -27,6 +26,7 @@
   addon.hammerspoon.enable = true;
   addon.karabiner-elements.enable = true;
   addon.input-method.enable = true;
+  addon.orbstack.enable = true;
 
   addon.mihomo = {
     enable = true;

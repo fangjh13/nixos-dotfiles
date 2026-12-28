@@ -18,7 +18,6 @@
   homebrew.casks = [
     "utm"
     "pixpin"
-    "orbstack"
     "synology-drive"
     "obsidian"
     "logseq-og"
@@ -46,6 +45,7 @@
   addon.hammerspoon.enable = true;
   addon.karabiner-elements.enable = true;
   addon.input-method.enable = true;
+  addon.orbstack.enable = true;
   addon.frpc.enable = true;
   addon.mihomo.enable = true;
   addon.wireguard = {

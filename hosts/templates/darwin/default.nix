@@ -8,12 +8,13 @@
   homebrew.casks = [
     "utm"
     "pixpin"
-    "orbstack"
     "synology-drive"
     "markedit"
     "obsidian"
     "logseq"
   ];
+
+  addon.orbstack.enable = true;
 
   # Keep the installation compatibility version explicit and stable.
   system.stateVersion = 6;
