@@ -28,6 +28,12 @@
   desktopHome = desktopConfig.home-manager.users.tester;
   macActivation = real.darwinConfigurations.FMac23.config.system.activationScripts.script.text;
   macBookActivation = real.darwinConfigurations.MacBook-Pro-2.config.system.activationScripts.script.text;
+  macDaemons = real.darwinConfigurations.FMac23.config.launchd.daemons;
+  waitsForNixStore = daemon: let
+    args = daemon.serviceConfig.ProgramArguments;
+  in
+    lib.take 2 args == ["/bin/sh" "-c"]
+    && lib.hasPrefix "/bin/wait4path /nix/store && exec " (lib.last args);
   singBoxActivation = (real.darwinConfigurations.FMac23.extendModules {
     modules = [{addon.sing-box.enable = true;}];
   }).config.system.activationScripts.script.text;
@@ -140,4 +146,6 @@ in
   assert secretInstalledBefore macBookActivation "mihomo_config=";
   assert secretInstalledBefore macBookActivation "frpc_config=";
   assert secretInstalledBefore singBoxActivation "sing_box_config=";
+  assert waitsForNixStore macDaemons.wg-quick-wg0;
+  assert waitsForNixStore macDaemons.wireguard-refresh-wg0;
     builtins.deepSeq buildPaths true

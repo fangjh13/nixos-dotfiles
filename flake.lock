@@ -45,11 +45,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798534603,
-        "narHash": "sha256-NhAM9nZdHfCl4J48GCmQZ16mtB0uo8HE2ziikV3aeuA=",
+        "lastModified": 1798537812,
+        "narHash": "sha256-oggRm4DshLbYzOvHjC1klP8OJs03zy5sSMZiiAsONVg=",
         "owner": "nix-community",
         "repo": "NUR",
-        "rev": "5084f33a4a1afa1dcce2a24fe68fe675fa949b35",
+        "rev": "981394509a1a7c738ff067e5f3fb4a1bd44b83ab",
         "type": "github"
       },
       "original": {
@@ -121,31 +121,14 @@
         "type": "github"
       }
     },
-    "homebrew-brew": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1798534967,
-        "narHash": "sha256-eWUJFrEbJOYGp8crcpgHNZ/YFV04cpnYVCGRf+MEts4=",
-        "owner": "Homebrew",
-        "repo": "brew",
-        "rev": "d7e4852e01d24d995f34d2d5751dd53abd7e8c92",
-        "type": "github"
-      },
-      "original": {
-        "owner": "Homebrew",
-        "ref": "main",
-        "repo": "brew",
-        "type": "github"
-      }
-    },
     "homebrew-cask": {
       "flake": false,
       "locked": {
-        "lastModified": 1798533533,
-        "narHash": "sha256-DDoQCD7cGxtBCHOwocx1YvtTLkvK4uFJUFKEVaZ00Dw=",
+        "lastModified": 1798537993,
+        "narHash": "sha256-hfeGC/Q2bbx1KUzOn2HRZWCGa0QTtYRBgfv2OJX4LAA=",
         "owner": "homebrew",
         "repo": "homebrew-cask",
-        "rev": "44bceca823cf781b39f84bb93e37a631bbf03fc3",
+        "rev": "5cfc6df6d83a9d7a6c75d137e991216dfdbdb3b8",
         "type": "github"
       },
       "original": {
@@ -157,11 +140,11 @@
     "homebrew-core": {
       "flake": false,
       "locked": {
-        "lastModified": 1798535946,
-        "narHash": "sha256-IRyOBxLvyNU74j/k5G4s4dsHRcZUY07aC0+fBNrRy3s=",
+        "lastModified": 1798537543,
+        "narHash": "sha256-GQsTTMbrQEO6YxuQ4ahTQQ8GviN8wv9Y9KrTiogP0Uw=",
         "owner": "homebrew",
         "repo": "homebrew-core",
-        "rev": "311559767c10c594ee3ebe6241c96d940782a7c6",
+        "rev": "4013b77c20418ff81bae49582548e4d07235f2a2",
         "type": "github"
       },
       "original": {
@@ -332,7 +315,6 @@
         "catppuccin": "catppuccin",
         "community-nur": "community-nur",
         "home-manager": "home-manager",
-        "homebrew-brew": "homebrew-brew",
         "homebrew-cask": "homebrew-cask",
         "homebrew-core": "homebrew-core",
         "homebrew-stretchly": "homebrew-stretchly",

@@ -121,11 +121,12 @@ in {
     (lib.optionalAttrs isDarwin {
       environment.systemPackages = [pkgs.wireguard-tools];
 
+      # Use command so nix-darwin waits for /nix/store to mount before exec.
       launchd.daemons =
         lib.mapAttrs' (name: interface:
           lib.nameValuePair "wg-quick-${name}" {
+            command = lib.escapeShellArgs [(toString startTunnel) interface.configFile];
             serviceConfig = {
-              ProgramArguments = [(toString startTunnel) interface.configFile];
               RunAtLoad = true;
               KeepAlive = true;
               ThrottleInterval = 10;
@@ -134,8 +135,8 @@ in {
           })
         cfg.interfaces
         // refreshJobs (name: interface: {
+          command = lib.escapeShellArgs (refreshCommand name interface);
           serviceConfig = {
-            ProgramArguments = refreshCommand name interface;
             StartInterval = refreshInterval;
             StandardErrorPath = "/var/log/wireguard-refresh-${name}.log";
             Umask = 63;
