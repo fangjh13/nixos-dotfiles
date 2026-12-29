@@ -30,10 +30,10 @@ with pkgs; [
 
   # db related
   sqlite
-  litecli # sqlite
+  # litecli # sqlite
   # mycli # mysql
-  pgcli # postgresql
-  iredis # redis
+  # pgcli # postgresql
+  # iredis # redis
 
   # cloud native
   kubectl
